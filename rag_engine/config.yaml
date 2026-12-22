@@ -1,0 +1,43 @@
+# Own RAG engine. Every service runs on this PC (127.0.0.1); nothing needs the internet after installation.
+# Moving to a server later = change the URLs below only.
+qdrant:
+  url: http://127.0.0.1:6333
+  collection: hansu_lib         # 서가: 1권 1부 + 1권 2부 (쪽 단위 청크, 2026-12-07). 1권 1부만: hansu_C2p
+embed:                          # TEI + BAAI/bge-m3 (dense, 1024 dims)
+  url: http://127.0.0.1:6381
+  dim: 1024
+rerank:                         # TEI + BAAI/bge-reranker-v2-m3
+  url: http://127.0.0.1:6382
+llm:                            # Ollama
+  url: http://127.0.0.1:11434
+  model: gemma3n:e4b
+  temperature: 0
+  num_predict: 1024
+  num_ctx: 8192                 # 4096(기본)은 근거 5조각이면 답 자리가 모자라 답이 끊긴다 (117번: 질문+근거 4,072토큰 -> 답 24토큰, 2026-12-08)
+search:
+  fetch_k: 40                   # hits taken from vector search and from Kiwi BM25 search each
+  keyword_weight: 0.6           # fusion score = (1 - w) * vector + w * keyword (min-max normalised) — Day 2 ③ 가중치 탐색
+  candidates: 30                # fusion top N sent to the reranker (두 권 464조각: 20 -> 30, 2026-12-08)
+  exact: true                   # 질문의 식별자·절 번호·영문 용어를 문서에서 글자 그대로 찾아 재순위 후보에 넣는다 (rag_engine/exact.py). 교재 190문항 186→187, 샘플 28문항 27→28, 악화 0
+  exact_k: 5
+  top_n: 4                      # chunks given to the LLM after reranking
+  section_tiebreak: true        # 점수가 거의 같은(1위와 0.1 안쪽) 후보끼리는 질문에 이름이 나온 계통의 절을 앞에 (engine.search)
+  query_expansion: true         # answer_fixes.expand_query (abbreviations + term dictionary)
+prompt:
+  file: prompt_v6.txt
+  document: prompt_doc.txt     # 교재(hansu*) 외 컬렉션이 쓰는 일반 문서용 프롬프트
+  template: simple              # context block + pre-prompt as the system message
+api:
+  host: 127.0.0.1
+  port: 8100
+chunks: C:/lyn/dify-lab/data/library/chunks.jsonl            # scripts/build_library.py (1권 1부만: data/hansu/engine/chunks_C2p.jsonl)
+library: C:/lyn/dify-lab/data/library/library.json          # 책 목록·쪽 번호 기준 (rag_engine/library.py)
+ocr_lines: C:/lyn/dify-lab/data/library/ocr_lines.json      # 형광펜용 줄 위치 (모든 책)
+ui:                             # files served by the API (all local)
+  page_img: C:/lyn/dify-lab/data/hansu/page_img        # original scanned page images (p001.jpg ...)
+  figures: C:/lyn/dify-lab/data/hansu/figure_img       # cut-out figures (p046_0.png ...)
+  feedback: C:/lyn/dify-lab/data/hansu/feedback/feedback.jsonl
+live:                           # 업로드·폴더 연동: 이 폴더의 문서를 분석해 검색 컬렉션에 넣는다 (rag_engine/live.py)
+  folder: C:/lyn/dify-lab/data/live_inbox
+  collection: library_live
+  watch: true

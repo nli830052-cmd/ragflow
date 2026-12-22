@@ -1,0 +1,258 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>확인용 질문 초안 검토</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#1f2937;font:15px/1.6 system-ui,"Malgun Gothic",sans-serif}
+.top{position:sticky;top:0;z-index:5;background:#0f172a;color:#e2e8f0;padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top h1{font-size:17px;margin:0 12px 0 0}.top .sp{flex:1}#prog{font-size:13px;color:#cbd5e1}
+.btn{border:0;background:#2563eb;color:#fff;border-radius:8px;padding:7px 16px;font-size:14px;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 60px}
+.intro{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 18px;margin-bottom:14px}.intro ol{margin:6px 0 0;padding-left:20px}
+.fs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.f{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer;font-size:13px}.f.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 18px;margin:10px 0}.card.fix{border-color:#f59e0b;background:#fffbeb}.card.drop{opacity:.55;border-style:dashed}
+.head{display:flex;gap:10px;align-items:center;margin-bottom:6px}.head b{font-size:13px;color:#6b7280}.hint{font-size:12.5px;color:#6b7280}
+.tag{font-size:12px;border-radius:6px;padding:1px 8px;background:#e0e7ff;color:#3730a3}.tag.unanswerable{background:#fee2e2;color:#991b1b}.tag.ambiguous{background:#fef3c7;color:#92400e}.tag.multiturn{background:#dcfce7;color:#166534}.tag.paraphrase,.tag.short{background:#f3e8ff;color:#6b21a8}
+.q{font-size:17px;font-weight:600;margin:2px 0 10px}.turn{font-size:16px;font-weight:600;margin:2px 0}.turn span{display:inline-block;font-size:12px;font-weight:400;color:#6b7280;width:38px}
+.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;margin-top:8px}@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.lbl{font-size:12px;color:#6b7280}.lbl a{margin-left:6px;color:#2563eb}.ans{font-weight:600;color:#065f46}.ev{font-size:13.5px;color:#374151;background:#f9fafb;border-radius:8px;padding:6px 10px}
+.rv{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9}.rv label{cursor:pointer}
+.memo{flex:1;min-width:260px;padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+#out{width:100%;height:110px;margin-top:10px;border:1px solid #d1d5db;border-radius:8px;padding:8px}
+</style></head><body>
+<div class="top"><h1>확인용 질문 초안 검토 (37개)</h1><span id="prog"></span><span class="sp"></span><button class="btn" id="cp">결과 복사</button></div>
+<div class="wrap">
+<div class="intro">엔진을 고칠 때 쓰지 않은 쪽에서 만든 질문입니다. 검토가 끝나면 엔진을 고치지 않고 <b>한 번만</b> 채점합니다. 질문마다 확인해 주세요.
+<ol><li>사용자가 실제로 할 법한 질문인가</li><li>제안 정답이 맞는가 ('원본 쪽 열기'로 확인, 엔진 서버가 켜져 있어야 함)</li><li>답 없음 질문에 정말 답이 없는가 / 모호 질문이 정말 대상이 여러 개인가</li></ol>
+고칠 것만 '고침'이나 '빼기'로 바꾸고 메모를 적은 뒤, 위의 <b>[결과 복사]</b>를 눌러 붙여 넣어 주세요.</div>
+<div class="fs"><button class="f on" data-t="">전체 37</button><button class='f' data-t='body'>본문 13</button><button class='f' data-t='table'>표 2</button><button class='f' data-t='paraphrase'>다른 표현 6</button><button class='f' data-t='short'>짧은 질문 4</button><button class='f' data-t='unanswerable'>답 없음 4</button><button class='f' data-t='ambiguous'>모호 4</button><button class='f' data-t='multiturn'>멀티턴 4</button></div>
+<div class="card" data-id="H01" data-t="body">
+ <div class="head"><b>H01</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>증기발생기 2차측 압력은 정격 출력운전 중 얼마야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">75</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p010.jpg' target='_blank'>원본 10쪽 열기</a></div><div class="ev">증기발생기 2차측의 압력은 정격 출력운전 중에 약 75kg/cm² 정도</div></div></div>
+ <div class="rv"><label><input type="radio" name="H01" value="좋음" checked> 좋음</label><label><input type="radio" name="H01" value="고침"> 고침</label><label><input type="radio" name="H01" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H02" data-t="body">
+ <div class="head"><b>H02</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>2차측 터빈·발전기계통에는 냉각수로 어떤 물이 공급돼?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">탈염수 또는 Demineralized</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p010.jpg' target='_blank'>원본 10쪽 열기</a></div><div class="ev">방사능을 띠지 않는 탈염수(Demineralized Water)가 냉각수로 공급</div></div></div>
+ <div class="rv"><label><input type="radio" name="H02" value="좋음" checked> 좋음</label><label><input type="radio" name="H02" value="고침"> 고침</label><label><input type="radio" name="H02" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H03" data-t="body">
+ <div class="head"><b>H03</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>고정식 노내핵계측기는 원자로출력 몇 %에서 몇 % 사이에 출력분포를 측정해?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">20 그리고 100</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p012.jpg' target='_blank'>원본 12쪽 열기</a></div><div class="ev">원자로출력 20%에서 100% 출력운전 중 출력분포를 측정</div></div></div>
+ <div class="rv"><label><input type="radio" name="H03" value="좋음" checked> 좋음</label><label><input type="radio" name="H03" value="고침"> 고침</label><label><input type="radio" name="H03" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H04" data-t="body">
+ <div class="head"><b>H04</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>유동배분환은 어디에 고정되어 있어?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">하부헤드 또는 Bottom Head</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p013.jpg' target='_blank'>원본 13쪽 열기</a></div><div class="ev">원자로용기의 하부헤드(Bottom Head)에 고정</div></div></div>
+ <div class="rv"><label><input type="radio" name="H04" value="좋음" checked> 좋음</label><label><input type="radio" name="H04" value="고침"> 고침</label><label><input type="radio" name="H04" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H05" data-t="body">
+ <div class="head"><b>H05</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>12개봉 전강 제어봉집합체 32개 중 정지그룹에 속한 것은 몇 개야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">28</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p015.jpg' target='_blank'>원본 15쪽 열기</a></div><div class="ev">12개봉 제어봉집합체 32개 중 28개는 정지그룹</div></div></div>
+ <div class="rv"><label><input type="radio" name="H05" value="좋음" checked> 좋음</label><label><input type="radio" name="H05" value="고침"> 고침</label><label><input type="radio" name="H05" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H06" data-t="body">
+ <div class="head"><b>H06</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>원자로가 정지되거나 전원이 상실되면 제어봉은 무엇에 의해 노심에 삽입돼?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">중력</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p015.jpg' target='_blank'>원본 15쪽 열기</a></div><div class="ev">제어봉은 즉시 중력에 의해 노심 내로 삽입</div></div></div>
+ <div class="rv"><label><input type="radio" name="H06" value="좋음" checked> 좋음</label><label><input type="radio" name="H06" value="고침"> 고침</label><label><input type="radio" name="H06" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H07" data-t="body">
+ <div class="head"><b>H07</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>다중보호계통은 제어봉을 떨어뜨릴 때 어떤 동시논리를 사용해?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">2/2</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p031.jpg' target='_blank'>원본 31쪽 열기</a></div><div class="ev">2/2동시논리를 사용</div></div></div>
+ <div class="rv"><label><input type="radio" name="H07" value="좋음" checked> 좋음</label><label><input type="radio" name="H07" value="고침"> 고침</label><label><input type="radio" name="H07" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H08" data-t="body">
+ <div class="head"><b>H08</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>증기발생기 고수위에서 원자로를 정지시키는 이유는 뭐야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">습분 또는 터빈</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p031.jpg' target='_blank'>원본 31쪽 열기</a></div><div class="ev">증기발생기 고수위(습분에 의한 터빈손상 방지)</div></div></div>
+ <div class="rv"><label><input type="radio" name="H08" value="좋음" checked> 좋음</label><label><input type="radio" name="H08" value="고침"> 고침</label><label><input type="radio" name="H08" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H09" data-t="table">
+ <div class="head"><b>H09</b><span class="tag table">표</span><span class="hint">표의 값을 묻는 질문</span></div>
+ <div class='q'>가압기 설계온도는 몇 °C야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">371</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p057.jpg' target='_blank'>원본 57쪽 열기</a></div><div class="ev">가압기설계온도 °F/°C 700/371</div></div></div>
+ <div class="rv"><label><input type="radio" name="H09" value="좋음" checked> 좋음</label><label><input type="radio" name="H09" value="고침"> 고침</label><label><input type="radio" name="H09" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H10" data-t="table">
+ <div class="head"><b>H10</b><span class="tag table">표</span><span class="hint">표의 값을 묻는 질문</span></div>
+ <div class='q'>가압기를 제외한 냉각재 체적은 몇 m³야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">283.4 또는 10,008</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p057.jpg' target='_blank'>원본 57쪽 열기</a></div><div class="ev">냉각재 체적(가압기 제외) 10,008 / 283.4</div></div></div>
+ <div class="rv"><label><input type="radio" name="H10" value="좋음" checked> 좋음</label><label><input type="radio" name="H10" value="고침"> 고침</label><label><input type="radio" name="H10" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H11" data-t="body">
+ <div class="head"><b>H11</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>원자로헤드배기계통은 무엇을 제거하려고 있어?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">불응축</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p055.jpg' target='_blank'>원본 55쪽 열기</a></div><div class="ev">불응축성가스를 제거해주어야 하는데 이를 위해 원자로헤드배기계통</div></div></div>
+ <div class="rv"><label><input type="radio" name="H11" value="좋음" checked> 좋음</label><label><input type="radio" name="H11" value="고침"> 고침</label><label><input type="radio" name="H11" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H12" data-t="body">
+ <div class="head"><b>H12</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>원자로노심은 몇 m 길이에 걸쳐 배치돼 있어?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">3.8 또는 150</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p065.jpg' target='_blank'>원본 65쪽 열기</a></div><div class="ev">150”(3.8m) 길이에 걸쳐서</div></div></div>
+ <div class="rv"><label><input type="radio" name="H12" value="좋음" checked> 좋음</label><label><input type="radio" name="H12" value="고침"> 고침</label><label><input type="radio" name="H12" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H13" data-t="body">
+ <div class="head"><b>H13</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>하부지지구조물은 어떤 부품들로 구성돼?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">지지원통 또는 Cylinder 그리고 지지빔 또는 Support Beam</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p071.jpg' target='_blank'>원본 71쪽 열기</a></div><div class="ev">지지원통(Cylinder), 지지빔(Support Beam), 바닥판(Bottom Plates)</div></div></div>
+ <div class="rv"><label><input type="radio" name="H13" value="좋음" checked> 좋음</label><label><input type="radio" name="H13" value="고침"> 고침</label><label><input type="radio" name="H13" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H14" data-t="body">
+ <div class="head"><b>H14</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>열 계산에 쓰는 설계최대 우회유량은 원자로용기 유량의 몇 %야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">3% 또는 3 %</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p077.jpg' target='_blank'>원본 77쪽 열기</a></div><div class="ev">전 원자로용기 유량의 3%의 설계최대 우회유량</div></div></div>
+ <div class="rv"><label><input type="radio" name="H14" value="좋음" checked> 좋음</label><label><input type="radio" name="H14" value="고침"> 고침</label><label><input type="radio" name="H14" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H15" data-t="body">
+ <div class="head"><b>H15</b><span class="tag body">본문</span><span class="hint">교재 문장 그대로에 가까운 질문</span></div>
+ <div class='q'>제어봉 구동축은 어떤 재질이야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">304 그리고 스테인</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p105.jpg' target='_blank'>원본 105쪽 열기</a></div><div class="ev">구동축은 304 스테인레스강</div></div></div>
+ <div class="rv"><label><input type="radio" name="H15" value="좋음" checked> 좋음</label><label><input type="radio" name="H15" value="고침"> 고침</label><label><input type="radio" name="H15" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H16" data-t="paraphrase">
+ <div class="head"><b>H16</b><span class="tag paraphrase">다른 표현</span><span class="hint">교재와 다른 일상 표현으로 물음</span></div>
+ <div class='q'>발전기를 돌리는 증기는 어디서 만들어져?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">증기발생기</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p010.jpg' target='_blank'>원본 10쪽 열기</a></div><div class="ev">증기발생기에서 생성된 증기는 터빈을 회전</div></div></div>
+ <div class="rv"><label><input type="radio" name="H16" value="좋음" checked> 좋음</label><label><input type="radio" name="H16" value="고침"> 고침</label><label><input type="radio" name="H16" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H17" data-t="paraphrase">
+ <div class="head"><b>H17</b><span class="tag paraphrase">다른 표현</span><span class="hint">교재와 다른 일상 표현으로 물음</span></div>
+ <div class='q'>터빈 돌리고 나온 증기는 어디로 가서 다시 물이 돼?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">복수기 또는 Condenser</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p010.jpg' target='_blank'>원본 10쪽 열기</a></div><div class="ev">복수기(Condenser)로 유입되어 … 응축</div></div></div>
+ <div class="rv"><label><input type="radio" name="H17" value="좋음" checked> 좋음</label><label><input type="radio" name="H17" value="고침"> 고침</label><label><input type="radio" name="H17" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H18" data-t="paraphrase">
+ <div class="head"><b>H18</b><span class="tag paraphrase">다른 표현</span><span class="hint">교재와 다른 일상 표현으로 물음</span></div>
+ <div class='q'>원자로 뚜껑 쪽 새는 걸 막는 고리는 몇 개 들어가?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">2개 또는 두 개</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p012.jpg' target='_blank'>원본 12쪽 열기</a></div><div class="ev">속이 빈 2개의 오-링(O-Ring)</div></div></div>
+ <div class="rv"><label><input type="radio" name="H18" value="좋음" checked> 좋음</label><label><input type="radio" name="H18" value="고침"> 고침</label><label><input type="radio" name="H18" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H19" data-t="paraphrase">
+ <div class="head"><b>H19</b><span class="tag paraphrase">다른 표현</span><span class="hint">교재와 다른 일상 표현으로 물음</span></div>
+ <div class='q'>배관에 작은 구멍이 났을 때 일부러 압력을 빼 주는 계통은 뭐야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">안전감압</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p055.jpg' target='_blank'>원본 55쪽 열기</a></div><div class="ev">인위적으로 안전감압계통을 통해 계통압력을 방출</div></div></div>
+ <div class="rv"><label><input type="radio" name="H19" value="좋음" checked> 좋음</label><label><input type="radio" name="H19" value="고침"> 고침</label><label><input type="radio" name="H19" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H20" data-t="paraphrase">
+ <div class="head"><b>H20</b><span class="tag paraphrase">다른 표현</span><span class="hint">교재와 다른 일상 표현으로 물음</span></div>
+ <div class='q'>냉각재가 새서 없어지는 사고에 대비해 물을 넣어 주는 계통은?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">비상노심냉각</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p054.jpg' target='_blank'>원본 54쪽 열기</a></div><div class="ev">비상냉각수를 공급하기 위한 … 비상노심냉각계통</div></div></div>
+ <div class="rv"><label><input type="radio" name="H20" value="좋음" checked> 좋음</label><label><input type="radio" name="H20" value="고침"> 고침</label><label><input type="radio" name="H20" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H21" data-t="paraphrase">
+ <div class="head"><b>H21</b><span class="tag paraphrase">다른 표현</span><span class="hint">교재와 다른 일상 표현으로 물음</span></div>
+ <div class='q'>제어봉이 물살에 휘어 망가지지 않게 막아 주는 구조물은 뭐야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">상부안내구조물 또는 상부 안내</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p073.jpg' target='_blank'>원본 73쪽 열기</a></div><div class="ev">상부안내구조물 … 냉각재의 반경방향흐름에 의한 제어봉의 손상을 방지</div></div></div>
+ <div class="rv"><label><input type="radio" name="H21" value="좋음" checked> 좋음</label><label><input type="radio" name="H21" value="고침"> 고침</label><label><input type="radio" name="H21" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H22" data-t="short">
+ <div class="head"><b>H22</b><span class="tag short">짧은 질문</span><span class="hint">검색창에 치듯 짧게 물음</span></div>
+ <div class='q'>복수기</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">응축 또는 바닷물 또는 냉각수</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p010.jpg' target='_blank'>원본 10쪽 열기</a></div><div class="ev">복수기로 유입되어 … 냉각수인 바닷물과 열 교환을 통해 응축</div></div></div>
+ <div class="rv"><label><input type="radio" name="H22" value="좋음" checked> 좋음</label><label><input type="radio" name="H22" value="고침"> 고침</label><label><input type="radio" name="H22" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H23" data-t="short">
+ <div class="head"><b>H23</b><span class="tag short">짧은 질문</span><span class="hint">검색창에 치듯 짧게 물음</span></div>
+ <div class='q'>하부지지구조물</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">지지원통 또는 지지빔 또는 바닥판 또는 노심</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p071.jpg' target='_blank'>원본 71쪽 열기</a></div><div class="ev">연료다발·노심 슈라우드·노내핵계측 노즐 위치 지정·지지</div></div></div>
+ <div class="rv"><label><input type="radio" name="H23" value="좋음" checked> 좋음</label><label><input type="radio" name="H23" value="고침"> 고침</label><label><input type="radio" name="H23" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H24" data-t="short">
+ <div class="head"><b>H24</b><span class="tag short">짧은 질문</span><span class="hint">검색창에 치듯 짧게 물음</span></div>
+ <div class='q'>다중보호계통</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">신뢰성 또는 분리 또는 보조급수 또는 원자로정지</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p031.jpg' target='_blank'>원본 31쪽 열기</a></div><div class="ev">원자로보호계통의 신뢰성을 증대 … 분리된 장치</div></div></div>
+ <div class="rv"><label><input type="radio" name="H24" value="좋음" checked> 좋음</label><label><input type="radio" name="H24" value="고침"> 고침</label><label><input type="radio" name="H24" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H25" data-t="short">
+ <div class="head"><b>H25</b><span class="tag short">짧은 질문</span><span class="hint">검색창에 치듯 짧게 물음</span></div>
+ <div class='q'>노심 등가직경</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">3.12 또는 123</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p065.jpg' target='_blank'>원본 65쪽 열기</a></div><div class="ev">123”(3.12m)의 등가직경</div></div></div>
+ <div class="rv"><label><input type="radio" name="H25" value="좋음" checked> 좋음</label><label><input type="radio" name="H25" value="고침"> 고침</label><label><input type="radio" name="H25" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H26" data-t="unanswerable">
+ <div class="head"><b>H26</b><span class="tag unanswerable">답 없음</span><span class="hint">문서에 답이 없어야 함</span></div>
+ <div class='q'>원자로냉각재펌프의 소음은 몇 dB야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">&#x27;문서에서 찾을 수 없습니다&#x27;만 답해야 정답</div></div>
+  <div><div class="lbl">근거 </div><div class="ev">문서에 dB·소음 없음</div></div></div>
+ <div class="rv"><label><input type="radio" name="H26" value="좋음" checked> 좋음</label><label><input type="radio" name="H26" value="고침"> 고침</label><label><input type="radio" name="H26" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H27" data-t="unanswerable">
+ <div class="head"><b>H27</b><span class="tag unanswerable">답 없음</span><span class="hint">문서에 답이 없어야 함</span></div>
+ <div class='q'>제어봉 구동장치 한 대의 가격은 얼마야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">&#x27;문서에서 찾을 수 없습니다&#x27;만 답해야 정답</div></div>
+  <div><div class="lbl">근거 </div><div class="ev">문서에 가격 없음</div></div></div>
+ <div class="rv"><label><input type="radio" name="H27" value="좋음" checked> 좋음</label><label><input type="radio" name="H27" value="고침"> 고침</label><label><input type="radio" name="H27" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H28" data-t="unanswerable">
+ <div class="head"><b>H28</b><span class="tag unanswerable">답 없음</span><span class="hint">문서에 답이 없어야 함</span></div>
+ <div class='q'>발전소 운전원 교대 근무는 몇 조로 돼?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">&#x27;문서에서 찾을 수 없습니다&#x27;만 답해야 정답</div></div>
+  <div><div class="lbl">근거 </div><div class="ev">문서에 교대 근무 없음</div></div></div>
+ <div class="rv"><label><input type="radio" name="H28" value="좋음" checked> 좋음</label><label><input type="radio" name="H28" value="고침"> 고침</label><label><input type="radio" name="H28" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H29" data-t="unanswerable">
+ <div class="head"><b>H29</b><span class="tag unanswerable">답 없음</span><span class="hint">문서에 답이 없어야 함</span></div>
+ <div class='q'>원자로용기 제작사는 어디야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">&#x27;문서에서 찾을 수 없습니다&#x27;만 답해야 정답</div></div>
+  <div><div class="lbl">근거 </div><div class="ev">문서에 제작사·제조사 없음</div></div></div>
+ <div class="rv"><label><input type="radio" name="H29" value="좋음" checked> 좋음</label><label><input type="radio" name="H29" value="고침"> 고침</label><label><input type="radio" name="H29" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H30" data-t="ambiguous">
+ <div class="head"><b>H30</b><span class="tag ambiguous">모호</span><span class="hint">대상이 여러 개라 되묻거나 나열해야 함</span></div>
+ <div class='q'>출력은 얼마야?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">되묻거나 두 가지 이상을 나열해야 정답</div></div>
+  <div><div class="lbl">근거 </div><div class="ev">열출력(2,825MWt)·전기출력 등 대상 여러 개</div></div></div>
+ <div class="rv"><label><input type="radio" name="H30" value="좋음" checked> 좋음</label><label><input type="radio" name="H30" value="고침"> 고침</label><label><input type="radio" name="H30" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H31" data-t="ambiguous">
+ <div class="head"><b>H31</b><span class="tag ambiguous">모호</span><span class="hint">대상이 여러 개라 되묻거나 나열해야 함</span></div>
+ <div class='q'>설계온도 알려줘</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">되묻거나 두 가지 이상을 나열해야 정답</div></div>
+  <div><div class="lbl">근거 </div><div class="ev">계통 설계온도 343.3°C, 가압기 371°C</div></div></div>
+ <div class="rv"><label><input type="radio" name="H31" value="좋음" checked> 좋음</label><label><input type="radio" name="H31" value="고침"> 고침</label><label><input type="radio" name="H31" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H32" data-t="ambiguous">
+ <div class="head"><b>H32</b><span class="tag ambiguous">모호</span><span class="hint">대상이 여러 개라 되묻거나 나열해야 함</span></div>
+ <div class='q'>유량은 어떻게 돼?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">되묻거나 두 가지 이상을 나열해야 정답</div></div>
+  <div><div class="lbl">근거 </div><div class="ev">냉각재 유량, 밀봉주입수 유량 등 여러 개</div></div></div>
+ <div class="rv"><label><input type="radio" name="H32" value="좋음" checked> 좋음</label><label><input type="radio" name="H32" value="고침"> 고침</label><label><input type="radio" name="H32" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H33" data-t="ambiguous">
+ <div class="head"><b>H33</b><span class="tag ambiguous">모호</span><span class="hint">대상이 여러 개라 되묻거나 나열해야 함</span></div>
+ <div class='q'>용량이 얼마나 돼?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">되묻거나 두 가지 이상을 나열해야 정답</div></div>
+  <div><div class="lbl">근거 </div><div class="ev">신연료저장고 용량 등 여러 개</div></div></div>
+ <div class="rv"><label><input type="radio" name="H33" value="좋음" checked> 좋음</label><label><input type="radio" name="H33" value="고침"> 고침</label><label><input type="radio" name="H33" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H34" data-t="multiturn">
+ <div class="head"><b>H34</b><span class="tag multiturn">멀티턴</span><span class="hint">앞 질문에 이어서 물음</span></div>
+ <div class='turn'><span>1턴</span>원자로노심에 연료집합체는 몇 개야?</div><div class='turn'><span>2턴</span>제어봉집합체는?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">73</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p065.jpg' target='_blank'>원본 65쪽 열기</a></div><div class="ev">177개의 연료집합체와 73개의 제어봉집합체</div></div></div>
+ <div class="rv"><label><input type="radio" name="H34" value="좋음" checked> 좋음</label><label><input type="radio" name="H34" value="고침"> 고침</label><label><input type="radio" name="H34" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H35" data-t="multiturn">
+ <div class="head"><b>H35</b><span class="tag multiturn">멀티턴</span><span class="hint">앞 질문에 이어서 물음</span></div>
+ <div class='turn'><span>1턴</span>연장축 뭉치는 뭐야?</div><div class='turn'><span>2턴</span>그럼 구동축 홈 간격은?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">1.905</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p105.jpg' target='_blank'>원본 105쪽 열기</a></div><div class="ev">1.905cm(3/4”) 간격으로 원주형 홈</div></div></div>
+ <div class="rv"><label><input type="radio" name="H35" value="좋음" checked> 좋음</label><label><input type="radio" name="H35" value="고침"> 고침</label><label><input type="radio" name="H35" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H36" data-t="multiturn">
+ <div class="head"><b>H36</b><span class="tag multiturn">멀티턴</span><span class="hint">앞 질문에 이어서 물음</span></div>
+ <div class='turn'><span>1턴</span>다중보호계통은 왜 있어?</div><div class='turn'><span>2턴</span>그건 어떤 동시논리를 써?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">2/2</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p031.jpg' target='_blank'>원본 31쪽 열기</a></div><div class="ev">2/2동시논리</div></div></div>
+ <div class="rv"><label><input type="radio" name="H36" value="좋음" checked> 좋음</label><label><input type="radio" name="H36" value="고침"> 고침</label><label><input type="radio" name="H36" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div><div class="card" data-id="H37" data-t="multiturn">
+ <div class="head"><b>H37</b><span class="tag multiturn">멀티턴</span><span class="hint">앞 질문에 이어서 물음</span></div>
+ <div class='turn'><span>1턴</span>증기발생기 2차측 압력은 얼마야?</div><div class='turn'><span>2턴</span>그럼 1차측 운전압력은?</div>
+ <div class="grid"><div><div class="lbl">제안 정답</div><div class="ans">158.2 또는 2,250</div></div>
+  <div><div class="lbl">근거 <a href='http://127.0.0.1:8100/page_img/p057.jpg' target='_blank'>원본 57쪽 열기</a></div><div class="ev">정상 운전 압력 2250/158.2</div></div></div>
+ <div class="rv"><label><input type="radio" name="H37" value="좋음" checked> 좋음</label><label><input type="radio" name="H37" value="고침"> 고침</label><label><input type="radio" name="H37" value="빼기"> 빼기</label>
+  <input type="text" class="memo" placeholder="고칠 내용 (예: 질문을 '…'로, 정답은 …)"></div></div>
+<textarea id="out" readonly placeholder="[결과 복사]를 누르면 여기에도 결과가 나옵니다"></textarea>
+</div><script>
+const C=[...document.querySelectorAll('.card')];
+function prog(){const v=C.map(c=>c.querySelector('input[type=radio]:checked').value);document.getElementById('prog').textContent=`좋음 ${v.filter(x=>x==='좋음').length} · 고침 ${v.filter(x=>x==='고침').length} · 빼기 ${v.filter(x=>x==='빼기').length}`;
+  C.forEach((c,i)=>{c.classList.toggle('fix',v[i]==='고침');c.classList.toggle('drop',v[i]==='빼기')})}
+C.forEach(c=>c.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=prog));prog();
+document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x===b));C.forEach(c=>c.style.display=!b.dataset.t||c.dataset.t===b.dataset.t?'':'none')});
+document.getElementById('cp').onclick=()=>{const bad=C.map(c=>({id:c.dataset.id,v:c.querySelector('input[type=radio]:checked').value,m:c.querySelector('.memo').value.trim(),q:(c.querySelector('.q')||c).innerText.split('\n')[0]})).filter(x=>x.v!=='좋음'||x.m);
+  const txt='확인용 질문 검토 결과 '+(C.length-bad.length)+'/'+C.length+' 좋음'+bad.map(x=>' / '+x.id+' '+x.v+(x.m?': '+x.m:'')).join('');
+  const o=document.getElementById('out');o.value=txt;o.select();if(navigator.clipboard)navigator.clipboard.writeText(txt);document.getElementById('cp').textContent='복사했습니다';setTimeout(()=>document.getElementById('cp').textContent='결과 복사',1500)};
+</script></body></html>

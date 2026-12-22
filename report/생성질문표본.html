@@ -1,0 +1,372 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>생성 질문 표본 30개 확인</title><style>.topbar{position:sticky;top:0;z-index:20;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;gap:6px;padding:8px 16px;overflow-x:auto;white-space:nowrap}
+.topbar .brand{font-weight:700;font-size:14px;margin-right:10px;color:#fff}
+.topbar .day{font-size:11px;color:#94a3b8;margin:0 2px 0 10px;border-left:1px solid #334155;padding-left:10px}
+.topbar a,.topbar span.off{font-size:13px;border-radius:8px;padding:5px 10px;text-decoration:none}
+.topbar a{color:#e2e8f0}.topbar a:hover{background:#1e293b}.topbar a.on{background:#2563eb;color:#fff;font-weight:700}
+.topbar span.off{color:#64748b}
+.topbar .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px;vertical-align:1px}
+body{margin:0;font:15px/1.6 'Malgun Gothic',sans-serif;background:#f8fafc;color:#0f172a}main{max-width:900px;margin:0 auto;padding:20px}
+.sum{position:sticky;top:44px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.c{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin:14px 0}.c.done{border-color:#93c5fd;background:#f0f9ff}
+.t{font-size:12px;color:#64748b}.q{font-size:17px;font-weight:700;margin:4px 0}.a{margin-bottom:8px}
+pre{white-space:pre-wrap;word-break:break-all;background:#f1f5f9;border-radius:8px;padding:8px;font:13px/1.55 'Malgun Gothic',sans-serif;margin:4px 0 8px}mark{background:#fde047}
+button{font:inherit;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}.j{display:flex;gap:6px;flex-wrap:wrap}.j button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+</style></head><body><div class="topbar"><span class="brand">RAG 개발 단계</span><span class="day">Day 1</span><a href="문서특성진단.html" class=""><span class="dot"></span>① 문서 특성 진단</a><a href="단계2_자체엔진.html" class=""><span class="dot"></span>② 자체 엔진 구축</a><a href="단계3_재현시험.html" class=""><span class="dot"></span>③ 재현 시험</a><a href="단계4_검색진단.html" class=""><span class="dot"></span>④ 1~20위 진단</a><span class="day">Day 2</span><a href="단계5_청크정비.html" class=""><span class="dot"></span>② 청크 정비</a><a href="단계6_가중치탐색.html" class=""><span class="dot"></span>③ 가중치 탐색</a><a href="단계7_맥락붙이기.html" class=""><span class="dot"></span>④ 맥락 붙이기</a><a href="단계8_기본UI.html" class=""><span class="dot"></span>⑤ 기본 UI</a><a href="단계9_검증.html" class=""><span class="dot"></span>⑥ 검증</a><a href="단계10_기준점수.html" class=""><span class="dot"></span>⑦ 기준 점수</a><span class="day">Day 3</span><span class="off" title="예정">Jev 있는 버전</span><span class="off" title="예정">Jev 비교</span><span class="off" title="예정">LTR 시험</span><span class="off" title="예정">최종 검수</span></div><main><h1>생성 질문 표본 30개 확인</h1>
+<p>검색 순위를 학습시키는 데(LTR) 쓸 질문입니다. 시험 점수를 매기는 128문항과는 다른 것입니다. 각 질문마다 아래를 보고 단추를 하나 누르세요.</p>
+<ul><li><b>쓸 만함</b>: 사람이 물을 만하고, 생성된 정답이 원문(노란 표시)과 맞음</li><li><b>질문이 이상함</b>: 무엇을 묻는지 모르겠거나, 답이 여러 개일 수 있음</li><li><b>정답이 틀림·부족</b>: 질문에 맞는 답이 아님</li></ul>
+<p>질문이 이상하거나 정답이 틀린 것이 <b>3개를 넘으면(10% 초과)</b> 생성 기준을 고쳐 다시 만듭니다.</p>
+<div class="sum"><span id="s"></span><button id="cp">결과 복사</button><span id="m" class="t">다 누른 뒤 '결과 복사' → 대화창에 붙여 넣어 주세요.</span></div><section class="c" data-n="1" data-id="1002"><div class="h"><b>1.</b> <span class="t">값 하나 질문</span></div><div class="q">원자로보조설비는 어떤 계통을 중심으로 구성되나요?</div><div class="a">생성된 정답: <b>원자로냉각재계통(RCS)</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p010.jpg" target="orig">10쪽 원본 보기</a><pre> … 
+이런 과정을 거쳐서 증기발생기에서 생성된 증기는 터빈(Turbine)을 회전시키고
+터빈과 같은 축에 연결되어 있는 발전기(Generator)에 의하여 전기에너지를 생산하게
+된다. 또한 터빈에서일을 하고 빠져나온 증기는복수기(Condenser)로 유입되어 복수
+기를 통과하는 냉각수인 바닷물(혹은 강물)과 열 교환을 통해 응축되어 급수펌프로 증
+기발생기에 되돌려 진다.
+원자력발전소의 1차계통은<mark>원자로냉각재계통(RCS)</mark>을중심으로 원자로보조설비가</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="2" data-id="1061"><div class="h"><b>2.</b> <span class="t">값 하나 질문</span></div><div class="q">원전 연료집합체는 몇 개의 연료봉과 독물질봉으로 구성되나요?</div><div class="a">생성된 정답: <b>연료봉및독물질봉236개</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p084.jpg" target="orig">84쪽 원본 보기</a><pre>[문서 84쪽]
+다. 원전연료집합체
+한국표준형 원전용 표준형 연료집합체의 구조는[그림 2-29]에 표시되어있으며
+연료집합체는16×16의 정방배열을형성하는<mark>연료봉및 독물질봉236개</mark>, 제어봉 안내
+관 4개, 노내핵계측관 1개, 지지구조물로서 지지격자11개, 상단고정체 1개 및 하단고
+정체 1개로 구성되어 있다.</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="3" data-id="1015"><div class="h"><b>3.</b> <span class="t">값 하나 질문</span></div><div class="q">원자로냉각재계통의 압력 제어는 어디에 의해 이루어지나요?</div><div class="a">생성된 정답: <b>가압기</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p029.jpg" target="orig">29쪽 원본 보기</a><pre> …  침전이 일어나지 않는 적절한 온도에서 준비되고 저장된다. 제어봉
+집합체는 원자로를 정지시키거나 출력을 변경시키기 위한 신속한 반응도 변화를 위해
+사용한다.제어봉집합체는 원자로용기 상부에 설치된 제어봉구동장치에 의해 구동되
+며,원자로보호신호작동시 제어봉집합체가 중력에 의해원자로 노심으로 신속하게 삽
+입될 수 있도록 설계되어 있다.
+원자로냉각재계통의 압력제어는 증기와 물이 열평형 상태에 있는 <mark>가압기</mark>에 의하
+여 조절된다.가압기 내의 증기는 원자로냉각재의 온도변화에 의한 냉각재의 팽창 또
+는 수축에 따른 체적변화와 압력변화를 수용하고 요구되는 압력을 유지하기 위하여
+가압기 살수와 가압기 전열기를 운전하여 제어한다.
+원자로냉각재의 과압에 대한 보호는 가압기에 연결된 안전밸브에 의하여 수행되
+며,동작된 안전밸브로부터 방출</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="4" data-id="1051"><div class="h"><b>4.</b> <span class="t">값 하나 질문</span></div><div class="q">내튜브(CEA)의 하부 플랜지는 어디에 의해 지지되나요?</div><div class="a">생성된 정답: <b>흘다운링(Holddown Ring)</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p074.jpg" target="orig">74쪽 원본 보기</a><pre> … Tube)및 연료정렬판(FuelAlignment Plate)등으로 구성되어 있
+다.상부안내구조물지지통은 상부 끝에서 링 플랜지(Ring Flange)에 용접되고,하부
+끝에서 원형판(UGS 바닥판)에 용접된 수직원통이다.
+(1)플랜지(Flange)
+하부플랜지는 상부안내구조물 전체 뭉치를 지지하며,하부플랜지 상부는 정상운
+전중압력용기헤드부분을차지하게된다.플랜지의하부는노심지지통상부플랜지에
+안착되는<mark>흘다운링(Holddown Ring)</mark>에의해 지지된다.상부안내구조물플랜지와흘다운
+링은 4개의 90간격으로 정확히 가공된 키 홈(Keyway)에 노심지지통의 정렬키
+(Alignment Keys)를 정확히 정렬시킨다.이 키(Key)와 홈(Slot)들은 상부헤드와 일치
+되어 제어봉구동장치(CEDM)가 노심과 정확히 정렬되도록 한다.</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="5" data-id="1019"><div class="h"><b>5.</b> <span class="t">값 하나 질문</span></div><div class="q">가압경수로형 원자력발전소의 1차 계통에서 사용되는 냉각재는 무엇인가요?</div><div class="a">생성된 정답: <b>경수(H20)</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p033.jpg" target="orig">33쪽 원본 보기</a><pre>[문서 33쪽]
+[핵심요약]
+가압경수로형 원자력발전소는 저농축 우라늄(UO2)을 핵연료로 사용하고,1차
+계통인 원자로냉각재계통은 폐회로로서 원자로냉각재펌프에 의해 강제순환 된다.
+원자로냉각재로는 <mark>경수(H20)</mark>를 사용하며 감속재, 반사체 및 차폐체 역할을
+겸하고 있다.
+냉각재인 물은 원자로용기를 통과하면서 핵분열로 발생한 열에 의해 가열되어
+증기발생기로 이동하고 증기발생기의 U-튜브 내부를 통과하면서 튜브 외부의2
+차측 급수에 열을 전달하고 온도가 낮아진 냉각재는 원자로냉각재점프에 의해
+다시 원자로용기 입구 측으로 되돌려진다.</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="6" data-id="1006"><div class="h"><b>6.</b> <span class="t">값 하나 질문</span></div><div class="q">원자로 내부 구조물 중에 유동배분환이 어디에 고정되어 있나요?</div><div class="a">생성된 정답: <b>원자로용 기의 하부헤드</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p013.jpg" target="orig">13쪽 원본 보기</a><pre>[문서 13쪽]
+(2) 원자로 내부 구조물
+원자로 내부 구조물은 크게 노심지지동체(Core Support Barrel)와 상부 안내구
+조물집합체의 두부분으로구성되어 있다.유동배분환(Flow skirt)이냉각재 유로를
+구성하는부분으로서기능을하지만 원자로내부 구조물과는분리되어있고<mark>원자로용
+기의 하부헤드</mark>(Bottom Head)에 고정되어 있다.</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="7" data-id="1018"><div class="h"><b>7.</b> <span class="t">값 하나 질문</span></div><div class="q">원자로보호계통에서 &#x27;핵비등 이탈률&#x27;은 어떤 상황에서 정지 신호를 보조하는 데 사용되나요?</div><div class="a">생성된 정답: <b>저핵비등이탈률</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p031.jpg" target="orig">31쪽 원본 보기</a><pre>[문서 31쪽]
+ㅇ증기발생기 저수위(열제거원 상실에 의한 원자로냉각재계통 과압 방지)
+ㅇ증기발생기 고수위(습분에 의한 터빈손상 방지)
+ㅇ증기발생기 저압력(2차계통의 과도한 열제거로 인한 원자로냉각재계통 과냉방지)
+ㅇ격납건물고압력(격납건물 내 배관파열시 격납건물 과압 방지)
+ㅇ원자로냉각재 저유량(원자로냉각재펌프 축 절단이나 소외전원상실 등으로 냉각
+재 유량 상실사고시“<mark>저핵비등이탈률</mark>”에 의한 정지신호 보조 및 노심보호)
+ㅇ수동(중복 보호 기능)
+다. 다중보호계통
+다중보호계통은 원자로보호계통의 전반적인 신뢰성을 증대시키기 위해 간단하지
+만 타 계통과는 분리된 장치를 제공한다.다중보호계통은 원자로정지와 보조급수의 기
+동을 위해 원자로보호계통으로부터 분리되어 있고 다중화된 논리를 이용함으로써 원
+자로보호</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="8" data-id="1085"><div class="h"><b>8.</b> <span class="t">값 하나 질문</span></div><div class="q">부분강 제어봉 집합체에 사용된 재질은 무엇인가요?</div><div class="a">생성된 정답: <b>인코넬 625</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p101.jpg" target="orig">101쪽 원본 보기</a><pre>[문서 101쪽]
+(2) 부분강 제어봉 집합체(Part Strength Rod Assembly)
+부분강 제어봉 집합체의 독물질을 약 흡수체인 <mark>인코넬 625</mark>가 하부에 사용되고, 중앙
+의 인코넬은 중앙과 측면에 구명이 가공되어 냉각재가 통과함으로써 강흡수체기능을
+하도록 하였다.([그림 2-41]참조)</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="9" data-id="1069"><div class="h"><b>9.</b> <span class="t">값 하나 질문</span></div><div class="q">원전 연료집합체의 지지격자는 어떤 재질로 만들어졌나요?</div><div class="a">생성된 정답: <b>지르칼로이-4</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p091.jpg" target="orig">91쪽 원본 보기</a><pre>[문서 91쪽 표]
+&lt;표2-8&gt;원전연료집합체 제원
+[표 구조화]
+| 항목 | 제원 |
+|---|---|
+| 연료형태 | 표준형16×16 |
+| 연료봉 수, 개 | 236 |
+| 지지격자 수,개 | 10(<mark>지르칼로이-4</mark>) |
+| 지지격자 수,개 | 1(인코넬-625):최하단 지지격자 |
+| 제어봉 안내관, 개 | 4 |
+| 노내핵계측관,개 | 1 |
+| 집합체 전체길이,cm(inch) | 452.755( 178.250) |
+| 하단 고정체 높이, cm(inch) | 10.952( 4.312) |
+| 집합체 폭,cm(inch) | 20.</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="10" data-id="1030"><div class="h"><b>10.</b> <span class="t">값 하나 질문</span></div><div class="q">원자로냉각재계통의 축 밀봉 장치에서 &#x27;Vapor Seal&#x27;은 몇 번째 단계에 위치하나요?</div><div class="a">생성된 정답: <b>3단</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p049.jpg" target="orig">49쪽 원본 보기</a><pre>[문서 49쪽]
+구동 축(Drive Shaft)으로 나누어져 있다. 이것은 모터와 추력베어링 뭉치를 제거하지
+않고 축 밀봉 점검이 가능하도록 해준다.
+(5) 축 밀봉계통
+펌프 축을 따라 원자로냉각재가 누설되는 것을 방지하기 위하여 3개의 기계식
+밀봉장치가 사용된다.화학 및 체적제어계통에 의해 정화되고 화학처리 된 순수가 밀
+봉수로 공급된다.기계식 축 밀봉장치는 <mark>3단</mark>으로 구성되어 있는데 1단과 2단은 수력
+역학적 밀봉장치(Hydrodynamic Seals)라 하고, 3단 밀봉장치는 Vapor Seal이라 하는
+데 이 3개의 밀봉장치가 직렬로 설치되어 있다.원자로냉각재계통의 압력은 축 밀봉장
+치에서조절되어제어누설 우회계통에 의해 체적제어탱크 압력으로 감소하게 된다.밀
+봉주입수의 압력(</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="11" data-id="1081"><div class="h"><b>11.</b> <span class="t">값 하나 질문</span></div><div class="q">원자로 제어봉 집합체에는 총 몇 개의 제어봉이 들어있나요?</div><div class="a">생성된 정답: <b>12 및 4</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p099.jpg" target="orig">99쪽 원본 보기</a><pre>[문서 99쪽 표]
+&lt;표2-11&gt;제어봉 집합체 제원
+[표 구조화]
+| 구분 | 항목 | 전강 | 부분강 |
+|---|---|---|---|
+| 제어봉 집합체 | 제어봉 집합체 수, 개 | 65 | 8 |
+| 제어봉 집합체 | 제어봉 집합체의 제어봉 수, 개 | <mark>12 및 4</mark> | 4 |
+| 제어봉 (* 펠렛직경감소 영역) | 형태 | 원통형 봉 | 원통형 봉 |
+| 제어봉 (* 펠렛직경감소 영역) | 독물질 | B₄C | 인코넬-625 슬러그 |
+| 제어봉 (* 펠렛직경감소 영역) | 독물질 길이, cm(inch) | 344.17+31.75* (135.5+12.5) | 378.46 (149)</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="12" data-id="1083"><div class="h"><b>12.</b> <span class="t">값 하나 질문</span></div><div class="q">제어봉 엔드피팅은 어떤 재질로 만들어지나요?</div><div class="a">생성된 정답: <b>인코넬 625</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p100.jpg" target="orig">100쪽 원본 보기</a><pre>[문서 100쪽]
+수직변화는 제한하여 선적 및 취급시 흡수체의 위치를 유지하도록 해준다.
+각 전강도 제어봉은 피복재관 하단의 인코넬 노우즈 캡(Nose Cap)이 연결되고
+상부는 <mark>인코넬 625</mark> 재질의 연결부위에 용접, 밀봉되어 엔드피팅(End Fitting)을 형성
+한다. 엔드피팅은 제어봉을 지지하도록 거미발에 너트로 부착되며 거미발의 중앙구머
+은 제어봉 집합체 연장축에 부착되도록 가공되었다.([그림 2-39, 40] 참조)
+제어봉 안내관의 마모를 감소시키기 위해 제어봉은 연료집합체 상부엔드피팅
+끝의 삽입부와</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="13" data-id="1005"><div class="h"><b>13.</b> <span class="t">값 하나 질문</span></div><div class="q">제어봉 구동 장치는 어디에 설치되어 있나요?</div><div class="a">생성된 정답: <b>원자로용기 상부 헤드</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p012.jpg" target="orig">12쪽 원본 보기</a><pre>[문서 12쪽]
+열출력을 포
+함하여2,825MIWth이다.
+제어봉구동장치는<mark>원자로용기 상부헤드</mark> 위에설치되어있다.고정식 노내핵계측
+기집합체는원자로용기하부헤드를관통하는노내계측노즐을통해핵연료집합체상부
+까지 연장되어 원자로출력 20%에서 100% 출력운전 중 출력분포를 측정한다.</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="14" data-id="1008"><div class="h"><b>14.</b> <span class="t">값 하나 질문</span></div><div class="q">가압경수로형 원전에서 원자로와 터빈-발전기를 연결하는 장치는 무엇인가요?</div><div class="a">생성된 정답: <b>증기발생기</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p015.jpg" target="orig">15쪽 원본 보기</a><pre> … , 전자기적 힘에 의해 움직이는
+제어봉 구동장치에 의해 삽입 또는 인출되는데 제어봉집합체는 각각 독립적으로 구동
+장치에 연결되어 있다.
+발전소 정상운전 중 제어봉 구동장치는 노심에서 인출된 제어봉을 현 위치에 유
+지하는 기능을 수행하며,자동 또는 수동 상태로 운전된다.원자로가 정지(Trip) 되거
+나 고장으로 인하여 전원이 상실될 경우 제어봉은 즉시 중력에 의해 노심 내로 삽입
+된다.
+다. <mark>증기발생기</mark>(Steam Generator)
+가압경수로형 원자력발전소는 원자로를 중심으로 한 1차측과 터빈-발전기를 중
+심으로 하는 2차측으로 분리되어 있다.그러나 원자로 내 노심을 거친 고온의 냉각재
+는 터빈을 회전시킬 수 있는 증기를 생성하여야 한다.이 2개의 회로를 연결해 주는
+장치가 증기발생기(Steam Generator)이다</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="15" data-id="1077"><div class="h"><b>15.</b> <span class="t">값 하나 질문</span></div><div class="q">제어봉 집합체는 어떤 장치를 통해 상하 이동하나요?</div><div class="a">생성된 정답: <b>자력식 인양 장치</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p098.jpg" target="orig">98쪽 원본 보기</a><pre>[문서 98쪽]
+리퍼 커플링(Gripper Coupling)에 의해 제어봉 집합체 연장축에 부착되어 <mark>자력식 인양
+장치</mark>(Magnetic Jacking Device)에 의해 상·하 이동이 가능하다.
+177 FUEL ASSEMBLIES
+73 CEA‘s AND CEDM’sS
+8 MANEUVERING CEA’s
+(M)
+8 ADDITIONAL LOCATIONS FOR SHUTDOWN CEA’s
+(s)
+45 FIXED RHODIUM IN-CORE </pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="16" data-id="1078"><div class="h"><b>16.</b> <span class="t">값 하나 질문</span></div><div class="q">제어봉 집합체는 무엇에 부착되어 있나요?</div><div class="a">생성된 정답: <b>리퍼 커플링</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p098.jpg" target="orig">98쪽 원본 보기</a><pre>[문서 98쪽]
+<mark>리퍼 커플링</mark>(Gripper Coupling)에 의해 제어봉 집합체 연장축에 부착되어 자력식 인양
+장치(Magnetic Jacking Device)에 의해 상·하 이동이 가능하다.
+177 FUEL ASSEMBLIES
+73 CEA‘s AND CEDM’sS
+8 MANEUVERING CEA’s
+(M)
+8 ADDITIONAL LOCATION</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="17" data-id="1079"><div class="h"><b>17.</b> <span class="t">값 하나 질문</span></div><div class="q">전강도 제어봉 집합체에서 B4C 펠렛의 직경은 얼마인가요?</div><div class="a">생성된 정답: <b>1.872cm (0.737”)</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p099.jpg" target="orig">99쪽 원본 보기</a><pre>[문서 99쪽]
+(1) 전강도 제어봉 집합체(Ful Strength Rod Assembly)
+전강도 제어봉 집합체에서 사용되는 독물질은 B4C이며, 펠렛 직경은<mark>1.872cm
+(0.737”)</mark>이다. 또한 펠렛은 모따기 처리되어 열팽창 및 방사선 조사시 부풀음
+(Swelling)으로 인한 펠렛간 결집(Binding)을 방지하도록 되어 있다. 독물질 부분의 하
+부에서는 펠렛 직경이 감소되어 부풀음을 최소화시키고 금속-펠트(Metal-Felt)슬리브
+를 삽입시킬 수 있는 공간을 제공해준다.이 금속-펠트 슬리브는 펠</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="18" data-id="1058"><div class="h"><b>18.</b> <span class="t">값 하나 질문</span></div><div class="q">원자로 연료봉 피복관은 어떤 재질로 만들어지나요?</div><div class="a">생성된 정답: <b>지르칼로이-4</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p081.jpg" target="orig">81쪽 원본 보기</a><pre> … 열전달률이 낮은 산화 알루미늄 재질의 스페이서 펠렛이
+삽입되며,상부 스페이서 펠렛은 압축스프링과 펠렛간의 직접 접촉을 방지하여 펠렛
+조각 이탈이나 균열발생을 예방하고 연료봉내에 조각 발생시에는 상부 공동부(Upper
+Plenum)로의 유입을 방지해준다. 하부 스
+페이서 펠렛은 하부 봉단마개의 가열을 감
+소시켜 봉단마개 용접부위의 열응력을 줄
+인다.
+연료봉은 [그림 2-27에 표시된 바와
+같이<mark>지르칼로이-4</mark> 재질의피복관에저농
+축 이산화우라늄의 원통형 펠렛, 상부에
+스테인레스강으로 만든코일 스프링및
+상·하부에
+알루미나
+스페이서(A12O3 Spacer)를 넣고양단에
+지르칼로이-4의 봉단마개를 용접한 밀봉
+구조로 헬륨(He) 기체로 가압을 한다.
+연료봉내의 코일 스프링은 연료를
+노심에 장전 전 취급시나 운송시에 피복관
+내에서 펠</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="19" data-id="1068"><div class="h"><b>19.</b> <span class="t">값 하나 질문</span></div><div class="q">원자로심의 초기 노심은 몇 배치 형태로 구성되나요?</div><div class="a">생성된 정답: <b>4배치형태</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p091.jpg" target="orig">91쪽 원본 보기</a><pre>[문서 91쪽]
+라.원자로심
+원자로심은 177다발의 연료집합체가 장전되며 연료집합체는 312cm(123”)의 등가
+직경과 381cm(150”)의 유효 연료길이를 갖는 정원형에 가까운 실린더형으로 배열된
+다.([그림 2-35] 참조)
+1주기 노심은<mark>4배치형태</mark>로서 초기노심으로부터 평형노심으로의변이가 용이하
+고 기존의 3배치 장전모형과 비교하여 초기노심 연료의 이용률을 향상시킨다. 초기노
+심은 또한 저누설 장전모형(LowLeakage Loading Pattern)으로서 연료집합체 내에서
+첨두출력을 감소시키고 연료집합체간 제어봉 힘 등에 의한 출력분포의 변화를 감소시
+켰다. ([</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="20" data-id="1053"><div class="h"><b>20.</b> <span class="t">값 하나 질문</span></div><div class="q">제어봉 슈라우드관은 어디에 상향력을 전달하나요?</div><div class="a">생성된 정답: <b>정렬판으로부터 제어봉슈라우드튜브</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p075.jpg" target="orig">75쪽 원본 보기</a><pre>[문서 75쪽]
+(2) 제어봉슈라우드집합체
+제어봉슈라우드관은 핵연료다발 홀다운장치의 상향력을 감당해 내는데, 상향력
+은 <mark>정렬판으로부터 제어봉슈라우드튜브</mark>를 통해 상부안내구조물지지통 바닥판에 전달
+된다. 제어봉슈라우드뭉치는 냉각재의 반경방향흐름(Cross Flow)을 제한하고 제어봉
+뭉치들을 서로 분리시키는 기능을 가지고 있다.
+이뭉치는 격자구조로 된 수직판(Vertical Plates)으로연결된 큰 수직관
+(Vertical Tubes)들의 조합으로서상부안내구조물 바닥판에</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="21" data-id="1027"><div class="h"><b>21.</b> <span class="t">값 하나 질문</span></div><div class="q">증기발생기는 어떤 형태로 만들어지나요?</div><div class="a">생성된 정답: <b>수직 U-tube형</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p042.jpg" target="orig">42쪽 원본 보기</a><pre> … 뒤
+에 그 증기를 추가적으로 가열할 수 있는 열원이 없다. 추가적으로 가열되지않은 증
+기는 포화증기인데 이 포화증기에는 많은 습분을 포함하고 있다. 습분은 여러 개의 물
+분자가 뭉쳐져 있는 것을 말하는데 여러 개의 물분자가 뭉쳐져 있는 이 습분은 증기
+분자에비해 큰질량을갖기때문에기기를손상시키므로이런 습분을제거해주어야
+하고 증기발생기는 이 습분을 제거해주는 기능도 갖추어야 한다.
+증기발생기는 <mark>수직 U-tube형</mark> 열교환기로서 관내측(Tube Side)에는 원자로냉각
+재가 흐르면서 2차 에너지변환계통으로 열에너지를 전달해 주고 동체측(Shell Side)에
+는 주급수가 흐르면서 원자로냉각재로부터 열을 흡수하여 증기를 생성하면서 열교환
+이이루어진다. 증기발생기에서생성된 증기는 열에너지를 운동에너지로 변환시키기
+위해 터빈을 회전시키는</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="22" data-id="1012"><div class="h"><b>22.</b> <span class="t">값 하나 질문</span></div><div class="q">기기냉각해수계통은 몇 개의 독립된 계열로 구성되어 있나요?</div><div class="a">생성된 정답: <b>두 개의 독립된 계열</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p022.jpg" target="orig">22쪽 원본 보기</a><pre> … 서 22쪽]
+다. 기기냉각수계통
+기기냉각수계통은 원자로의 여러 보조계통에 냉각수를 공급하며 관련 기기로부
+터 열을 제거한다.또한 기기냉각수계통은 기기냉각해수계통과 방사능에 오염될 수 있
+는계통 사이에 중간방벽 역할을 함으로써방사능에 오염된 물이 해수로 누출될 가능
+성을 줄인다.
+라. 기기냉각해수계통
+기기냉각해수계통은 기기냉각수열교환기에 최종 열제거원인 해수()를 공급한
+다. 기기냉각해수계통은<mark>두 개의 독립된 계열</mark>로 구성되어 있으며 각 계열은 펌프및
+관련배관으로구성되어있다.한 계열에의해가상 설계기준사고 하에서발전소안전
+정지에 필요한 충분한 냉각해수가 공급될 수 있도록 설계되었다.
+마.연료취급 및 저장계통
+핵연료의 재장전은 사용후연료를원자로용기로부터 인출하여사용후연료저장조로
+이송하고 신연료를 원자로에 재장전 하는일련의공정을말한다. </pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="23" data-id="1095"><div class="h"><b>23.</b> <span class="t">두 곳을 합치는 질문</span></div><div class="q">용후연료집합체의 보관 방식과 안전주입계통의 저압 안전주입 방식에서 사용되는 냉각재는 각각 무엇인가요?</div><div class="a">생성된 정답: <b>수직형 저장대 / 붕산수</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p023.jpg" target="orig">23쪽 원본 보기</a><pre>[문서 23쪽]
+용후연료집합체는 붕소가 함유되지 않은 냉각수에서도 임계상태에 도달하지 않도록
+설계된 <mark>수직형 저장대</mark>에 보관된다.정상운전 중에 사용후연료저장조의 수온조절은 기
+기냉각수계통에 의해 냉각되는 열교환기로 저장수를 순환시켜 냉각된다.저장조 냉각
+수의 정화 및 정제는 필터, 여과기 및 이온교환기에 의해 수행된다.
+핵연료취급계통은 핵연료집합체를안전하게 취급할 수 있게 하고요구되는조립
+및 분해작업과 원자로용기 상부구조물 및 내부구조</pre></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p026.jpg" target="orig">26쪽 원본 보기</a><pre> … 자로냉각재계통에 사고가 발생하여 압력이 낮아질때
+노심을 냉각하는 수단으로 사용된다. 냉각재상실사고, 주증기관파열사고, 주급수관파열
+사고와 증기발생기관파열사고 등이 발생하였을때 안전주입이 일어날 수 있다.
+안전주입계통은 능동적으로 작동하는 고압안전주입계통과 저압안전주입계통이
+있고, 수동적으로 작동하는 안전주입탱크로 구성되어 있다. 개략적인 구성은 [그림
+1-7)과 같다. 동작초기 이들 계통은 <mark>붕산수</mark>원을 핵연료재장전수탱크(RWT)로부터 취
+하는데 핵연료재장전수탱크의 수위가 감소하여 재순환작동신호(RAS)가 발생하면 저
+압안전주입계통은 자동정지하여 고압안전주입계통만이 안전주입기능을 수행하게 된다.
+수동부인 안전주입탱크는 각 냉각재계통의 저온관(4개)에 연결되어 냉각재계통 압력이
+탱크압력(질소 압력) 이하로 감소하면 탱</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="24" data-id="1089"><div class="h"><b>24.</b> <span class="t">두 곳을 합치는 질문</span></div><div class="q">상단 고정체의 재질과 원자로심의 유효 연료 길이는 각각 무엇인가요?</div><div class="a">생성된 정답: <b>주조 스테인레스강 / 381cm</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p089.jpg" target="orig">89쪽 원본 보기</a><pre>[문서 89쪽]
+(3) 상·하단 고정체
+(가)상단고정체(상부엔드피팅:UpperEnd Fitting)
+상단 고정체는 2장의 <mark>주조 스테인레스강</mark> 판, 4개의 외측 봉(Outer post),4개
+의 인코넬 코일 스프링 및 1개의 중앙 봉으로 구성되어 안내관들에 부착됨으로써 연
+료집합체를 정렬시킨다.([그림 2-33] 참조)
+하부 주조판은 안내관 상단에 위치하여 연료봉의 과다한 상·하 이동을 방지
+하고 상부 주조판(누름판)은 코일 압축스프링과 함께 누름장치(Hold</pre></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p091.jpg" target="orig">91쪽 원본 보기</a><pre>[문서 91쪽]
+라.원자로심
+원자로심은 177다발의 연료집합체가 장전되며 연료집합체는 312cm(123”)의 등가
+직경과 <mark>381cm</mark>(150”)의 유효 연료길이를 갖는 정원형에 가까운 실린더형으로 배열된
+다.([그림 2-35] 참조)
+1주기 노심은4배치형태로서 초기노심으로부터 평형노심으로의변이가 용이하
+고 기존의 3배치 장전모형과 비교하여 초기노심 연료의 이용률을 향상시킨다. 초기노
+심은 또한 저누설 장전모형(LowLeakage Loading Patt</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="25" data-id="1113"><div class="h"><b>25.</b> <span class="t">두 곳을 합치는 질문</span></div><div class="q">원자로제어계통은 원자로출력의 몇 퍼센트 영역에서 최대 분당 출력을 조절하는 데 사용되나요? 그리고 발전소 감시계통은 어떤 기능을 수행하나요?</div><div class="a">생성된 정답: <b>15 / 일반적인 감시</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p028.jpg" target="orig">28쪽 원본 보기</a><pre> … 입자들을 여과하기 위하여 사용된다.
+(3) 핵연료건물 비상배기계통
+이 계통은 핵연료건물공기조화계통의 일부이며 핵연료취급사고 후 핵연료건물
+로부터 배기 되는 공기에 함유될 수 있는 요오드와 입자들의 농도를 줄이기 위하여
+사용된다.
+5.원자로제어 및 감시계통
+가.원자로제어계통
+원자로제어계통은 원자로의 기동과 정지를 위해 사용되며,터빈부하 요구에 따라
+원자로출력 조절을 위해 사용된다. 원자로출력의<mark>15</mark>%와 100% 영역에서 최대 분당</pre></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p032.jpg" target="orig">32쪽 원본 보기</a><pre>[문서 32쪽]
+노내핵계측기는 노심내 중성자속 분포에대한 정보를 제공하는 자기전원공급형
+(Self-powered) 검출기로써 노심 내에 분산 배치되어 있다.
+마.감시계통
+발전소감시계통은 핵증기공급계통 및 보조설비에 대한 <mark>일반적인 감시</mark>를 수행한
+다. 발전소 운전조건에 대한 연속적 기록(Logging), 추이표시(Trending) 및 경보
+(Alarming) 등이 발전소감시계통의 주 기능을 이룬다. 발전소감시계통은 어떤 안전기
+능도 직접 수행하지 않는다. 발전소감시계통은 노심운전제한치감시계통(COLSS)을 그
+기능의 일부로 포함하고 있다.
+발전소 운전변</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="26" data-id="1109"><div class="h"><b>26.</b> <span class="t">두 곳을 합치는 질문</span></div><div class="q">원자로냉각재계통의 기능과 원자로용기의 기능은 각각 무엇인가요?</div><div class="a">생성된 정답: <b>노심에서 열을 제거 / 연료집합체, 제어봉집합체</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p058.jpg" target="orig">58쪽 원본 보기</a><pre>[문서 58쪽]
+[핵심요약]
+1.원자로냉각재계통의 기능
+○<mark>노심에서 열을 제거</mark>하고 그 열을 증기발생기에 전달하기 위한 냉각유량을
+제공
+○원자로냉각재압력과 냉각재 보유량 제어
+○1차 계통 압력경계의 건전성 유지
+○원자로용기헤더에서 불응축성가스와 액체배출능력 유지
+○ 원자로냉각재계통 계측기는 노심을 보호하기 위하여 원자로보호계통과 정지
+계통에 입력신호 제공
+2.원자로용기 내에서 내각재의 주유로
+저온관</pre></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p059.jpg" target="orig">59쪽 원본 보기</a><pre> … 하부에는 스너버(Snubber)가 설치되어 있어
+측면운동과 비틀림 운동을 제한한다. 하부지지구조물은 노심의 중량을 보(Beam) 구조
+물을통해 노심지지동체에 전달한다. 노심 보호벽은 노심을둘러싸고 있으며, 노심의
+우회유량을 최소화시킨다. 상부안내구조물은 냉각재의 유동으로부터 제어봉집합체를
+보호하고,압력 과도상태 동안 핵연료집합체가 떠오르는 것을 막아준다.
+2.원자로용기
+가.기능
+원자로용기는 <mark>연료집합체, 제어봉집합체</mark>(CEA)및 노심지지에 필요한 내부구조물</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="27" data-id="1100"><div class="h"><b>27.</b> <span class="t">두 곳을 합치는 질문</span></div><div class="q">가압기의 안전밸브 개수와 가압기 내부 표면 재질은 각각 무엇인가요?</div><div class="a">생성된 정답: <b>3개 / 스테인리스강</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p051.jpg" target="orig">51쪽 원본 보기</a><pre> … 기는 수직으로 설치된 원통형 압력용기이며
+냉각재계통 운전압력을 적절히 제어하고,과도운전상
+태에 따른 냉각재계통의 체적변화를 보상해 준다. 가
+압기는 원자로냉각재계통 2번 루프의 고온관에 밀림
+관이 연결되어 있고 밀림관으로부터 냉각재를 유입(In-Surge)및 방출(Out-Surge)하
+고저온관2A 및2B로부터 오는살수관을가압기 상부에설치함으로써냉각재계통에
+연결된다. 가압기 증기영역 상부에는 <mark>3개</mark>의 안전밸브가 설치되어 과잉 계통압력을방
+출하며,바닥에는36개의 교체 가능한 직접접촉식 침수형 전열기가 수직으로 설치되어
+가압기내의 냉각재 온도를 유지시킨다.이 외에도 여러 개의 온도,압력 및 수위 측정
+용 계측설비와 시료채취관 등이 설치되어 있다. 가압기의 크기에 대한 설계기준은 다</pre></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p052.jpg" target="orig">52쪽 원본 보기</a><pre> … 에너지 방출을 제한
+한다.
+가압기 상부에는 내부 점검용 인원출입구(Manway)가 설치되어 있으며 하부에는
+밀림관(Surge Line)이 냉각재 고온관에 연결되어 있다.가압기살수배관은냉각재 펌프
+출구인저온관에서각각 가압기로 연결되어있는데 가압기 살수및 밀림관 노즐은수
+명 기간 중발전소의 과도현상에 견달 수 있도록 열소매(Thermal Sleeve)가 부착되어
+있다.가압기의 재질은 내부표면이 <mark>스테인리스강</mark>으로 피복되어 있는 탄소강이다.
+원자로출력 또는 터빈출력이 변화하면 원자로냉각재 온도가 변화고이에 따라
+냉각재체적이변한다.만약 원자로출력 증가 또는 터빈출력이 감소되면 원자로냉각재
+의 온도는 상승되고 체적이 팽창되어 가압기 밀림관으로 물이 밀려들어(Insurge)가 가
+압기 수위.가상승하게 된다.이와 반대로 원자로출력이감</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="28" data-id="1101"><div class="h"><b>28.</b> <span class="t">두 곳을 합치는 질문</span></div><div class="q">펌프케이싱의 내부 표면에 사용된 재질과 3단 밀봉장치에서 발생하는 누설량은 각각 무엇인가요?</div><div class="a">생성된 정답: <b>308/309 스테인리스강 / 약 0.73m3/hr</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p048.jpg" target="orig">48쪽 원본 보기</a><pre>[문서 48쪽]
+펌프케이싱은 냉각수의 압력을 올려주는 동안 냉각재를 가두어 두는 역할을한
+다. 펌프케이싱은 내부표면에 <mark>308/309 스테인리스강</mark>으로 피복된 탄소강(SA508)으로
+된 원추형이다.펌프케이싱은ASME Sec.Ⅲ. Class I코드에 따라 설계 및 제작되었
+고,펌프의 수력부분을내장하고 있는 두꺼운 격벽으로 된 대칭형구조이며 모든 부하
+가 케이싱 벽을 통해 흡수될 수 있도록 되어 있다.
+(2)임펠러(Impeller)
+임펠러는펌프흡입구에 들어온 냉각재의 </pre></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p049.jpg" target="orig">49쪽 원본 보기</a><pre> … 어누설 우회계통에 의해 체적제어탱크 압력으로 감소하게 된다.밀
+봉주입수의 압력(172kg/cm²,2485psia)은 첫 번째 밀봉장치를 거치면서 감소하여 약 72
+kg/cm², 1043.7psia로 되고, 다시 두 번째 밀봉장치를 통과하면서 약 27kg/cm,
+398psia(84%)로 감소되고, 세 번째 밀봉장치를 통과하면서 체적제어 탱크 압력과 비슷
+한 압력으로 감소된다.제어우회 누설량은 <mark>약 0.73m3/hr</mark>(3.2gpm)정도로 체적제어탱크
+로유입된다.
+3단 밀봉장치인 Vapor Seal을 통과한 전체 누설수는 원자로 배수탱크로 유입된
+다.밀봉장치의 회전링은 카본으로 되어 있고 고정링은 텅스텐 카바이드로 되어 있다.
+밀봉주입수는 수윤활 저널베어링 하부에 있는 고압배관을 통해 고압냉각기로 유입되
+어 밀봉계통으로 유로가 형성된다</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="29" data-id="1132"><div class="h"><b>29.</b> <span class="t">두 곳을 합치는 질문</span></div><div class="q">원전 연료집합체의 유효 연료길이와 제어봉 집합체의 설계 수명은 각각 무엇인가요?</div><div class="a">생성된 정답: <b>381cm / 10년</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p095.jpg" target="orig">95쪽 원본 보기</a><pre> … 수능이 낮
+은 지르코늄 합금인 지르카로이-4 또는 ZIRL0를 사용한다.
+연료봉의 건전성 확보를 위하여
+○ 펠렛 양 단면 접시모양 제조(Dishing)및 가장자리 모따기 처리(Chamfered)
+○연료봉내 헬륨(He) 가압
+○ 펠렛 최상, 하부 스페이서 펠렛 사용
+○이물질 유입방지용 보호지지격자 사용
+원자로심은177다발의 연료집합체가 장전되며 연료집합체는 312cm(123”)의 등
+가직경과 <mark>381cm</mark>(150”)의 유효 연료길이를갖는 정원형에 가까운 실린더형으로
+배열된다. 초기노심은 저누설 장전모형(Low Leakage Loading Pattern)으로서 연
+료집합체 내에서 첨두출력을 감소시키고 연료집합체간 제어봉 휩 등에 의한 출
+력분포의 변화를 감소시켰다.</pre></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p096.jpg" target="orig">96쪽 원본 보기</a><pre> … 기능을 가진다.
+ㅇ 어떠한 상태에서도 단기 반응도 제어를 수행한다.
+ㅇ원전연료와 원자로 내장설비내에 제어봉 집합체 삽입공간을 마련하여 제어봉 집
+합체를 적절히 위치시킴으로써 원자로를 확실하게 정지시킨다.
+방사선 조사로인해 반응도 제어기능에 손상이가서는안된다.
+나.설계기준
+제어봉 집합체는 중성자 흡수체의 연소,인코넬 625 재질의 허용능력, 연료집합
+체 안내관의 제어봉과의 간격 등을 고려하여 <mark>10년</mark>의 수명을 갖도록 설계되었다.
+제어봉 집합체의 중성자 흡수물질인 B-10은 중성자와의 반응으로 인해 헬륨이
+발생되고 일부 헬륨기체가 제어봉내의 공간(Plenum)으로 이탈되는데 이는 온도의 함
+수이며 다음사항들이 고려되어야 한다.
+ㅇ초기 충전기체 압력
+기체 온도
+ㅇ 방출되는 헬륨 기체량
+O B4C의 기공을포함한 가용체적</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section><section class="c" data-n="30" data-id="1133"><div class="h"><b>30.</b> <span class="t">두 곳을 합치는 질문</span></div><div class="q">우회 경로 중 총 용기 유동률(%)과 독물질 봉 펠렛의 Gd2O3 농축도(w/o)는 각각 무엇인가요?</div><div class="a">생성된 정답: <b>3.00 / 4 ~6</b></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p078.jpg" target="orig">78쪽 원본 보기</a><pre> … 유동
+[표 구조화]
+| 우회경로 | 경로번호 | 총 용기 유동률(%) |
+|---|---|---|
+| 출구노즐 간격 | 1 | 1.21 |
+| 정열키 홈 | 6 | 0.95 |
+| 노심슈라우드환형 공간 | 3 | 0.21 |
+| 계기 부착된 중앙안내관 | 2 | 0.06 |
+| 계기 없는 중앙안내관 | 4 | 0.16 |
+| 코너 안내관 | 5 | 0.41 |
+| 총 우회 유량 | 전부 | <mark>3.00</mark> |</pre></div><div class="ex"><a href="http://127.0.0.1:8100/page_img/p082.jpg" target="orig">82쪽 원본 보기</a><pre> … 에감속재온도계수
+의 정(+)반응도의 크기를 줄이고, 제어
+봉인출시안내관내로 냉각재 유입으로
+인한 국부적인 출력증가를 발생시키는
+현상(Water HolePeaking)을감소시키기
+위해 천연우라늄(UO2)과 가연성중성
+자 흡수 물질(Gd2O3)을 혼합한 독물질
+봉([그림 2-28] 참조)이 일부 연료집합체
+에서 몇 개의 연료봉과 대체된다.
+독물질봉 펠렛(Gd2O3-UO2)의
+Gd203 농축도는 <mark>4 ~6</mark>w/o이고 직경
+과 길이는 연료봉의·펠렛과 동일하며,독
+물질봉 전체길이는연료봉과 동일하나
+유효 독물질봉 길이는3429mm(135”)이다.
+독물질봉의 상·하부 190.5mm(7.5”)에는
+길이가12.7mm(0.5”)인 천연우라늄(U02)
+펠렛이 들어 있다.
+독물질봉 관련 주요 제원은 [표2-6]와 같다.</pre></div><div class="j"><button data-v="ok">쓸 만함</button><button data-v="q">질문이 이상함</button><button data-v="a">정답이 틀림·부족</button><button data-v="x">모르겠음</button></div></section></main>
+<script>
+const KEY='hansu-sample30',v=JSON.parse(localStorage.getItem(KEY)||'{}'),cs=[...document.querySelectorAll('.c')];
+function paint(){const c={ok:0,q:0,a:0,x:0};for(const s of cs){const x=v[s.dataset.id];s.classList.toggle('done',!!x);if(x)c[x]++;s.querySelectorAll('.j button').forEach(b=>b.classList.toggle('on',b.dataset.v===x));}
+document.getElementById('s').textContent=`확인 ${Object.keys(v).length} / ${cs.length} · 쓸 만함 ${c.ok} · 질문 이상 ${c.q} · 정답 틀림 ${c.a} · 모름 ${c.x}`;}
+document.querySelectorAll('.j button').forEach(b=>b.onclick=()=>{const s=b.closest('.c');v[s.dataset.id]=b.dataset.v;localStorage.setItem(KEY,JSON.stringify(v));paint();});
+document.getElementById('cp').onclick=()=>{const name={ok:'쓸만함',q:'질문이상',a:'정답틀림',x:'모름'};const t='표본 확인 결과 '+Object.keys(v).length+'/'+cs.length+'\n'+cs.filter(s=>v[s.dataset.id]&&v[s.dataset.id]!=='ok').map(s=>`${s.dataset.n}번(id ${s.dataset.id}) ${name[v[s.dataset.id]]}: ${s.querySelector('.q').textContent}`).join('\n');
+navigator.clipboard.writeText(t).then(()=>document.getElementById('m').textContent='복사했습니다. 대화창에 붙여 넣어 주세요.');};
+paint();
+</script></body></html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원자력계통기초 질문 도우미</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--acc:#2563eb;--accs:#dbeafe;--ok:#16a34a;--bad:#dc2626;--warn:#f59e0b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--ink:#e5e7eb;--sub:#94a3b8;--line:#334155;--acc:#60a5fa;--accs:#1e3a5f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;display:flex;flex-direction:column;height:100vh}
+header{display:flex;align-items:center;gap:16px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0}header .sp{flex:1}
+nav{display:flex;gap:4px}nav button{border:0;background:none;color:var(--sub);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:14px}nav button.on{background:var(--accs);color:var(--acc);font-weight:700}
+#st{font-size:12px;color:var(--sub)}#st b.ok{color:var(--ok)}#st b.bad{color:var(--bad)}
+main{flex:1;overflow:hidden;display:flex}.pane{display:none;flex:1;overflow:auto;padding:18px 20px}.pane.on{display:block}
+#chat{max-width:860px;margin:0 auto;padding-bottom:12px}
+.msg{margin:12px 0;display:flex;flex-direction:column}.msg.u{align-items:flex-end}
+.bub{max-width:92%;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.msg.u .bub{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bub img{max-width:100%;max-height:340px;object-fit:contain;border-radius:8px;margin-top:8px;display:block;cursor:zoom-in;background:#fff}
+.meta{font-size:12px;color:var(--sub);margin:4px 4px 0}
+.src{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.src span.l{color:var(--sub)}
+.chip{border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:999px;padding:1px 11px;cursor:pointer;font-size:13px}.chip:hover{background:var(--accs)}
+.fb{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.fb button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:2px 10px;cursor:pointer}.fb button.on{background:var(--accs);border-color:var(--acc);color:var(--acc);font-weight:700}.fb .sep{width:10px}
+.jt{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap;cursor:pointer}.jl{font-size:13px;margin-top:6px}.jl div{margin:3px 0}.jl .no{color:var(--bad)}.jl s{opacity:.8}
+.wait{color:var(--sub)}.wait:after{content:"…";animation:d 1s infinite}@keyframes d{50%{opacity:.2}}
+#bar{border-top:1px solid var(--line);background:var(--card);padding:12px 20px}#bar form{max-width:860px;margin:0 auto;display:flex;gap:8px}
+input[type=text]{flex:1;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:10px 20px;font-size:15px;cursor:pointer}.btn:disabled{opacity:.5}
+.ex{max-width:860px;margin:6px auto 0;display:flex;flex-wrap:wrap;gap:6px}.ex button{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:2px 12px;cursor:pointer;font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:13px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--bg);white-space:nowrap}
+tr.cut td{border-bottom:3px solid var(--acc)}tr.top td{background:var(--accs)}tr.cl{cursor:pointer}tr.cl:hover td{filter:brightness(.96)}.c{text-align:center}
+.sb{height:8px;background:var(--line);border-radius:4px;min-width:60px}.sb i{display:block;height:8px;background:var(--acc);border-radius:4px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:13.5px}
+#wrap{flex:1;display:flex;min-height:0}#left{flex:1;display:flex;flex-direction:column;min-width:320px;min-height:0}
+#split{display:none;width:7px;cursor:col-resize;background:var(--line);touch-action:none;user-select:none}#split:hover,#split.drag{background:var(--acc)}
+#side{display:none;flex-direction:column;width:50%;min-width:320px;background:var(--card);min-height:0}#wrap.open #side,#wrap.open #split{display:flex}
+#side .tt{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}#side .tt b{flex:1}
+#side .tt button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:2px 10px;cursor:pointer;font-size:14px}#side .tt button:disabled{opacity:.35;cursor:default}
+#side .hint{margin:0;padding:6px 12px;border-bottom:1px solid var(--line)}#side .hint:empty{display:none}#sbody{flex:1;overflow:auto;padding:10px}
+.chip.on{outline:3px solid var(--acc);outline-offset:1px;font-weight:700}
+@media (max-width:760px){#wrap.open #side{position:fixed;inset:0;width:100%!important;z-index:50}#wrap.open #split{display:none}}
+.row{display:flex;gap:8px;margin:0 0 12px;max-width:1000px}
+.pg{position:relative;display:block}.pg img{display:block;width:100%}.pg .hl{position:absolute;background:rgba(250,204,21,.45);border:1.5px solid rgba(234,179,8,.95);border-radius:2px;mix-blend-mode:multiply;pointer-events:none}
+.more{margin-top:6px;font-size:13px}.more summary{cursor:pointer;color:var(--sub)}.chip.rd{border-style:dashed;border-color:var(--sub);color:var(--sub)}.hint{font-size:12.5px;color:var(--sub);margin:6px 2px 0}.chip.ev{background:#fef3c7;border-color:#eab308;color:#854d0e}
+</style>
+</head>
+<body>
+<header>
+  <h1>원자력계통기초 질문 도우미</h1>
+  <nav><button data-t="chat" class="on">대화</button><button data-t="admin">관리자: 검색 1~20위</button><button data-t="log">피드백 기록</button><a href="/admin" target="_blank" style="color:var(--acc);font-size:14px;padding:7px 10px;text-decoration:none">검증 대시보드 ↗</a></nav>
+  <span class="sp"></span><span id="st">상태 확인 중…</span>
+</header>
+<div id="wrap">
+<div id="left">
+<main>
+  <section id="p-chat" class="pane on">
+    <div id="chat"><div class="note">교재(원자력계통기초 I 1부·2부)에 대해 질문하세요. 답변 아래의 <b>쪽 번호</b>를 누르면 화면 오른쪽에 원본 스캔 쪽이 열려, 답과 나란히 비교할 수 있습니다. (쪽 번호는 PDF 쪽 번호이며 교재에 인쇄된 번호와 다릅니다.) 모든 처리는 이 PC 안에서만 이루어집니다.</div></div>
+  </section>
+  <section id="p-admin" class="pane">
+    <div class="note">질문 하나의 검색 결과를 순위대로 봅니다. 벡터 검색과 키워드 검색을 섞은 뒤 리랭커가 다시 매긴 순위이고, <b>파란 줄 위 4개가 LLM에게 전달</b>됩니다. 줄을 누르면 해당 쪽 원본이 열립니다.</div>
+    <form class="row" id="aform"><input type="text" id="aq" placeholder="검색 결과를 보고 싶은 질문"><button class="btn" id="abtn">검색</button></form>
+    <div id="ainfo" class="meta"></div><div id="atab"></div>
+  </section>
+  <section id="p-log" class="pane"><div class="note">👍/👎, 근거 맞음/틀림 기록입니다 (이 PC의 파일에 저장). 틀린 사례는 다음 개선 시험의 질문으로 씁니다.</div><div id="ltab"></div></section>
+</main>
+<div id="bar"><form id="cform"><select id="book" title="질문을 찾을 책 (같은 주제가 여러 책에 있을 때 범위를 좁힙니다)" style="border:1px solid #cbd5e1;border-radius:8px;padding:0 8px;font-size:14px;background:#fff"><option value="">전체 책</option></select><input type="text" id="q" placeholder="질문을 입력하세요 (예: RCP 몇 단이야?)" autocomplete="off"><button class="btn" id="btn">질문</button><button type="button" class="btn" id="newc" title="앞 대화를 잊고 새로 시작합니다">새 대화</button><label class="jt" title="답하기 전후에 이 PC의 LLM이 근거를 판정합니다. 답이 느려집니다."><input type="checkbox" id="jev"> 판정 켜기</label></form>
+  <div class="ex" id="ex"><button>RCP 몇 단이야?</button><button>C1형 연료집합체는 몇 개 장전돼?</button><button>원자로냉각재펌프 그림 보여줘</button><button>가압기 안전밸브는 몇 개야?</button><button>증기발생기 튜브 재질은?</button></div></div>
+</div>
+<div id="split" title="끌어서 폭 조절"></div>
+<aside id="side"><div class="tt"><b id="mt"></b><button id="prev" title="앞 쪽">◀</button><button id="next" title="뒤 쪽">▶</button><button id="zo" title="작게">－</button><button id="zi" title="크게">＋</button><button id="mx" title="닫기 (Esc)">✕</button></div>
+  <div class="hint" id="mh"></div><div id="sbody"><div class="pg" id="mpg"><img id="mi" alt=""></div></div></aside>
+</div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined);if(!r.ok)throw new Error(r.status+' '+await r.text());return r.json()}
+const pad=n=>String(n).padStart(3,'0');
+function clearHl(){document.querySelectorAll('#mpg .hl').forEach(e=>e.remove());$('#mh').textContent=''}
+let LIB=[{base:0,label:'',pages:106}];fetch('/library').then(r=>r.json()).then(x=>{if(x.length)LIB=x;const sb=document.getElementById('book');if(LIB.length>1)LIB.forEach(b=>{const o=document.createElement('option');o.value=b.base;o.textContent=b.label+'만';sb.appendChild(o)});else sb.style.display='none'}).catch(()=>{});
+const BOOKS=()=>{const v=document.getElementById('book').value;return v===''?[]:[+v]};
+// engine page (book base + page: 1047 = 1권 2부 47쪽) -> book / label
+const BK=p=>[...LIB].sort((a,b)=>b.base-a.base).find(b=>p>b.base)||LIB[0];const PL=p=>{const b=BK(p);return (LIB.length>1?b.label+' ':'')+(p-b.base)+'쪽'};
+let cur=null,curEv={},zoom=100;
+function openSide(src,title){const was=$('#wrap').classList.contains('open');$('#wrap').classList.add('open');$('#mt').textContent=title;$('#mi').src=src;$('#sbody').scrollTop=0;return !was}
+function closeSide(){$('#wrap').classList.remove('open');cur=null;mark()}
+function mark(){document.querySelectorAll('.chip.on').forEach(c=>c.classList.remove('on'))}
+// page p of the original scan; evmap = {page: evidence} of the answer being compared (kept while turning pages)
+function showPage(p,evmap,chip){clearHl();mark();if(chip)chip.classList.add('on');cur=p;curEv=evmap||{};const ev=curEv[p];
+  const first=openSide('/page_img/p'+pad(p)+'.jpg',(BK(p).name||BK(p).label)+' '+(p-BK(p).base)+'쪽');{const b=BK(p);$('#prev').disabled=p-b.base<=1;$('#next').disabled=p-b.base>=b.pages}
+  if(ev&&ev.boxes&&ev.boxes.length){ev.boxes.forEach(b=>{const d=document.createElement('div');d.className='hl';d.style.left=(100*(b[0]-3)/ev.w)+'%';d.style.top=(100*(b[1]-2)/ev.h)+'%';d.style.width=(100*(b[2]-b[0]+6)/ev.w)+'%';d.style.height=(100*(b[3]-b[1]+4)/ev.h)+'%';$('#mpg').appendChild(d)});$('#mh').textContent='노란 표시: 답의 근거로 추정되는 부분 (자동 추정이라 어긋날 수 있습니다)';
+    const toHl=()=>{const h=$('#mpg .hl');if(h)$('#sbody').scrollTop=Math.max(h.offsetTop-$('#sbody').clientHeight/3,0)};const im=$('#mi');if(im.complete&&im.naturalWidth)toHl();else im.onload=toHl;}
+  else $('#mi').onload=null;
+  if(first&&chip)chip.closest('.msg').scrollIntoView({block:'end'})}
+function showImg(u,t){clearHl();mark();cur=null;$('#mi').onload=null;$('#prev').disabled=$('#next').disabled=true;openSide(u,t||'그림')}
+function setZoom(z){zoom=Math.min(250,Math.max(60,z));$('#mpg').style.width=zoom+'%'}
+$('#zi').onclick=()=>setZoom(zoom+20);$('#zo').onclick=()=>setZoom(zoom-20);
+$('#prev').onclick=()=>cur&&showPage(cur-1,curEv);$('#next').onclick=()=>cur&&showPage(cur+1,curEv);
+$('#mx').onclick=closeSide;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
+$('#split').onpointerdown=e=>{e.preventDefault();const sp=$('#split');sp.setPointerCapture(e.pointerId);sp.classList.add('drag');
+  sp.onpointermove=m=>{const W=$('#wrap').clientWidth;$('#side').style.width=Math.min(W-327,Math.max(320,W-m.clientX))+'px'};
+  sp.onpointerup=()=>{sp.onpointermove=null;sp.classList.remove('drag')}};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));$('#bar').style.display=b.dataset.t==='chat'?'':'none';if(b.dataset.t==='log')loadLog()});
+// answer text: escape, then turn ![..](url) of our own figures into <img>
+function render(t){let s=esc(t);return s.replace(/!\[[^\]]*\]\((?:http:\/\/127\.0\.0\.1:8099\/|\/figs\/)([\w\-./]+\.png)\)/g,(m,f)=>`<img src="/figs/${f}" data-fig="${f}" alt="그림 ${f}">`)}
+function addMsg(cls,html){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('#chat').appendChild(d);d.scrollIntoView({block:'end'});return d}
+// what the judgment layer decided, folded under the answer
+function judgeLog(j){if(!j)return'';const drop=j.j1.filter(x=>!x.keep),last=j.j2[j.j2.length-1]||{},s=j.j3||[],bad=s.filter(x=>!x.supported).length,t=Object.values(j.sec).reduce((a,b)=>a+b,0);
+  return `<details class="more jl"><summary>판정: 근거 ${j.j1.length-drop.length}개 사용 · ${drop.length}개 제외 · ${last.sufficient?'근거 충분':'근거 부족'}${s.length?` · 문장 ✓${s.length-bad} ⚠${bad}`:''} (${t.toFixed(1)}초)</summary>
+  <div><b>근거 적합성</b> ${j.j1.map(x=>`<span class="${x.keep?'':'no'}">${PL(x.page)} ${x.keep?'✓':'✕ '+esc(x.why)}</span>`).join(' · ')}</div>
+  <div><b>근거 충분성</b> ${j.j2.map(x=>x.sufficient?'충분':'부족'+(x.missing?': '+esc(x.missing):'')).join(' → 후보를 넓혀 다시 → ')}</div>
+  ${s.length?`<div><b>답변 뒷받침</b>${s.map(x=>x.supported?`<div>✓ ${esc(x.text)}</div>`:`<div class="no">⚠ 근거 없어 뺌: <s>${esc(x.text)}</s></div>`).join('')}</div>`:''}</details>`}
+let HIST=[],SID=Math.random().toString(36).slice(2,10),TURN=0;   // this conversation's turns (kept on this screen only; the last 3 go with each question)
+async function ask(q){
+  addMsg('u',`<div class="bub">${esc(q)}</div>`);const jev=$('#jev').checked,w=addMsg('a',`<div class="bub wait">${jev?'교재에서 찾고 근거를 확인하고 있습니다':'교재에서 찾고 있습니다'}</div>`);$('#btn').disabled=true;
+  try{const r=await api('/ask',{q,jev,history:HIST.slice(-3),session:SID,turn:++TURN,books:BOOKS()}),pages=[...new Set(r.chunks.map(c=>c.page).filter(Boolean))],EVD=Object.fromEntries((r.evidence||[]).map(e=>[e.page,e])),cited=r.cited||[],others=pages.filter(p=>!cited.includes(p));
+    HIST.push({q:r.question,a:(r.answer||'').slice(0,200),asked_back:!!r.asked_back});
+    w.innerHTML=`${r.resolved_by?`<div class="meta">이렇게 이해했습니다: <b>${esc(r.question)}</b> (${esc(r.resolved_by)})</div>`:''}<div class="bub">${render(r.answer)}</div><div class="meta">검색 ${r.search_ms}ms · 전체 ${r.sec}초</div>
+    ${r.refused?'':`<div class="src"><span class="l">근거 쪽:</span>${cited.map(p=>`<button class="chip ev" data-p="${p}">${PL(p)}${(r.figpages||[]).length?((r.figpages.includes(p))?' (그림)':' (설명 글)'):''}${EVD[p]?' ✦':''}</button>`).join('')||'<span class="l">없음</span>'}</div>`}
+    ${others.length&&!r.refused?`<details class="more"><summary>검색에서 함께 가져온 쪽 ${others.length}개</summary><div class="src"><span class="l">답이 인용하지 않은 쪽입니다. LLM이 같이 읽었습니다.</span>${others.map(p=>`<button class="chip rd" data-p="${p}">${PL(p)}</button>`).join('')}</div></details>`:''}
+    ${judgeLog(r.jev)}
+    <div class="fb"><button data-r="up">👍 도움이 됨</button><button data-r="down">👎 아쉬움</button><span class="sep"></span><button data-g="yes">근거 맞음</button><button data-g="no">근거 틀림</button></div>`;
+    const st={rating:null,grounded:null};
+    w.querySelectorAll('.chip').forEach(b=>b.onclick=()=>showPage(+b.dataset.p,EVD,b));w.querySelectorAll('img[data-fig]').forEach(i=>i.onclick=()=>showImg(i.src,i.alt));
+    w.querySelectorAll('.fb button').forEach(b=>b.onclick=async()=>{if(b.dataset.r)st.rating=b.dataset.r;if(b.dataset.g)st.grounded=b.dataset.g;
+      w.querySelectorAll('.fb button').forEach(x=>x.classList.toggle('on',(x.dataset.r&&x.dataset.r===st.rating)||(x.dataset.g&&x.dataset.g===st.grounded)));
+      await api('/feedback',{question:q,answer:r.answer,pages,rating:st.rating,grounded:st.grounded,turn_id:r.turn_id||''})});
+  }catch(e){w.innerHTML=`<div class="bub" style="color:var(--bad)">오류: ${esc(e.message)}<br>상단 상태 표시를 확인해 주세요.</div>`}
+  $('#btn').disabled=false;$('#q').focus()}
+$('#newc').onclick=()=>{HIST=[];SID=Math.random().toString(36).slice(2,10);TURN=0;addMsg('a','<div class="meta">― 새 대화 ―</div>')};
+$('#cform').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;$('#q').value='';ask(q)};
+document.querySelectorAll('#ex button').forEach(b=>b.onclick=()=>ask(b.textContent));
+// ?q=질문&open=1 : asks on load and opens the first source page (used to capture screens for reports)
+{const P=new URLSearchParams(location.search);if(P.get('q'))ask(P.get('q')).then(()=>{if(P.get('open')){const c=document.querySelector('.chip.ev')||document.querySelector('.chip');if(c)c.click()}document.body.dataset.done='1'})}
+// admin: 1~20 ranking
+$('#aform').onsubmit=async e=>{e.preventDefault();const q=$('#aq').value.trim();if(!q)return;$('#abtn').disabled=true;$('#atab').innerHTML='<span class="wait">검색 중</span>';
+  try{const r=await api('/search',{q,books:BOOKS()}),mx=Math.max(...r.candidates.map(c=>c.rerank),1e-4);
+    $('#ainfo').innerHTML=`넓힌 질문: ${esc(r.query)} · 검색 ${r.ms}ms · 후보 ${r.candidates.length}개`;
+    $('#atab').innerHTML='<table><tr><th>순위</th><th>쪽</th><th>리랭커 점수</th><th>벡터</th><th>키워드</th><th>청크 앞부분</th></tr>'+r.candidates.map((c,i)=>`<tr class="cl ${i<4?'top':''} ${i===3?'cut':''}" data-p="${c.page||''}"><td class="c"><b>${c.rank}</b></td><td class="c">${c.page??'없음'}</td><td><div class="sb"><i style="width:${(100*Math.max(c.rerank,0)/mx).toFixed(0)}%"></i></div><small>${c.rerank.toFixed(3)}</small></td><td class="c">${c.dense_rank??'—'}</td><td class="c">${c.sparse_rank??'—'}</td><td><small>${esc(c.content.slice(0,150).replace(/\n/g,' '))}</small></td></tr>`).join('')+'</table>';
+    document.querySelectorAll('#atab tr.cl').forEach(t=>t.onclick=()=>t.dataset.p&&showPage(+t.dataset.p))}
+  catch(e){$('#atab').innerHTML='<span style="color:var(--bad)">오류: '+esc(e.message)+'</span>'}
+  $('#abtn').disabled=false};
+async function loadLog(){try{const L=await api('/feedback');$('#ltab').innerHTML=L.length?'<table><tr><th>시각</th><th>질문</th><th>답변</th><th>쪽</th><th>평가</th><th>근거</th></tr>'+L.map(x=>`<tr><td><small>${esc(x.time)}</small></td><td>${esc(x.question)}</td><td><small>${esc((x.answer||'').slice(0,100))}</small></td><td>${(x.pages||[]).join(', ')}</td><td class="c">${x.rating==='up'?'👍':x.rating==='down'?'👎':''}</td><td class="c">${x.grounded==='yes'?'맞음':x.grounded==='no'?'<b style="color:var(--bad)">틀림</b>':''}</td></tr>`).join('')+'</table>':'<div class="meta">아직 기록이 없습니다.</div>'}catch(e){$('#ltab').textContent=e.message}}
+// status
+async function health(){try{const h=await api('/health'),bad=Object.entries(h).filter(([k,v])=>typeof v==='string'&&v.startsWith('down'));$('#st').innerHTML=bad.length?`<b class="bad">연결 안 됨: ${bad.map(b=>b[0]).join(', ')}</b>`:`<b class="ok">●</b> 모두 연결됨 · ${esc(h.model)}`}catch(e){$('#st').innerHTML='<b class="bad">엔진에 연결할 수 없음</b>'}}
+health();setInterval(health,30000);
+</script>
+</body>
+</html>
