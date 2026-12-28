@@ -1,0 +1,19 @@
+# 데이터·회사 문서 사본·실험 산출물은 git에 올리지 않고 zip(RAG_나머지_데이터.zip)으로 옮긴다
+/data/
+/scan_mask/
+/docs_inventory/
+/export_report/
+/eval/
+/viewer/
+/bin/
+/.venv*/
+/.last_*
+/.full_*
+/*.xlsx
+/*.zip
+/report/_로컬전용_*
+__pycache__/
+*.pyc
+*.bak*
+*.log
+node_modules/
