@@ -1,4 +1,4 @@
-# Dify RAG Lab (로컬, 외부 전송 없음)
+# RAG Lab (로컬, 외부 전송 없음)
 
 ## 구성
 - Dify 1.19.0: `C:\lyn\dify\docker` (compose 프로젝트명 `dify`, http://localhost:8080)
